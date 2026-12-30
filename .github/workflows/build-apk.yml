@@ -7,14 +7,14 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout repo
         uses: actions/checkout@v4
 
       - name: Unzip Android project
         run: |
-          ZIP_FILE=$(find . -maxdepth 2 -name "money-tracker-phase1*.zip" | head -n 1)
+          ZIP_FILE=$(find . -maxdepth 2 -name "money-tracker*.zip" | head -n 1)
           mkdir -p project
           unzip -o "$ZIP_FILE" -d project
 
@@ -23,9 +23,6 @@ jobs:
         with:
           java-version: '17'
           distribution: 'temurin'
-
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
