@@ -12,6 +12,15 @@ jobs:
       - name: Checkout repo
         uses: actions/checkout@v4
 
+      - name: Apply Permanent Signing Key
+        run: |
+          mkdir -p "$HOME/.android"
+          if [ -f "debug.keystore" ]; then
+            cp debug.keystore "$HOME/.android/debug.keystore"
+          elif [ -f "my-permanent-key.zip" ]; then
+            unzip -o my-permanent-key.zip -d "$HOME/.android"
+          fi
+
       - name: Unzip Android project
         run: |
           ZIP_FILE=$(find . -maxdepth 2 -name "money-tracker*.zip" | head -n 1)
@@ -31,7 +40,7 @@ jobs:
 
       - name: Build Debug APK
         working-directory: ./project
-        run: gradle assembleDebug --no-daemon
+        run: ANDROID_USER_HOME="$HOME/.android" gradle assembleDebug --no-daemon
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
