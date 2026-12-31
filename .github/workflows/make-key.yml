@@ -1,0 +1,26 @@
+name: Create Permanent Key
+
+on:
+  workflow_dispatch:
+
+jobs:
+  keygen:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Generate permanent debug keystore
+        run: |
+          keytool -genkeypair -v \
+            -keystore debug.keystore \
+            -storepass android \
+            -alias androiddebugkey \
+            -keypass android \
+            -keyalg RSA \
+            -keysize 2048 \
+            -validity 10000 \
+            -dname "CN=MoneyTracker,O=Personal,C=IN"
+
+      - name: Upload Keystore
+        uses: actions/upload-artifact@v4
+        with:
+          name: my-permanent-key
+          path: debug.keystore
